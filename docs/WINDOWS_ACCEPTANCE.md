@@ -1,4 +1,4 @@
-# MeshHalla Windows 0.1.1-preview — owner acceptance
+# MeshHalla Windows 0.1.2-preview — owner acceptance
 
 Use Windows 10/11 x64. Test on a non-critical radio and use the radio's existing permitted configuration.
 Do not change RF settings or use production emergency communications for initial tests.
@@ -11,6 +11,12 @@ Do not change RF settings or use production emergency communications for initial
 - [ ] Run start-windows.bat. Confirm the preflight prints the actual interpreter and checks Bleak,
   WinRT, Pillow, PMTiles and native DLL loading before opening the UI.
 - [ ] Start at 100% and 150% display scaling. Verify all six pages at 1330×820 and 960×660.
+- [ ] Confirm the sidebar and Windows title bar show the same MH/mesh mark as Android. If packaging,
+  verify the executable icon in Explorer as well.
+- [ ] Toggle each map role filter, Favorites, last flooded advert path, and Mesh's Pair if needed.
+  Check that an enabled selected box shows a white check mark, that deselection removes the mark,
+  and that keyboard Space and mouse activation still toggle the underlying setting. Check both
+  display scaling settings.
 - [ ] Run Simulation; check clear simulation marking and no radio connected. Confirm five sample peer contacts;
   located count includes own radio. Inspect repeater/room/node categories, favorite/watch filters, map selection.
 - [ ] Open a simulated direct or channel chat, send multilingual text, test 150 valid UTF-8 bytes and 151 rejected.
