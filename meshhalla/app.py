@@ -5,7 +5,9 @@ import secrets
 import tkinter as tk
 from tkinter import ttk, filedialog, messagebox
 from pathlib import Path
+from PIL import ImageTk
 from . import __version__
+from .branding import logo_image, install_checkbutton_style
 from .transport import Worker
 from .storage import data_dir, load_settings, save_settings
 from .mapview import MapCanvas
@@ -20,6 +22,9 @@ class App(tk.Tk):
     def __init__(self):
         super().__init__()
         self.title("MeshHalla · Windows")
+        self._window_icons=[ImageTk.PhotoImage(logo_image(size),master=self)
+                            for size in (16,24,32,48,64)]
+        self.iconphoto(True,*self._window_icons)
         self.geometry("1330x820")
         self.minsize(960,660)
         self.configure(bg=BG)
@@ -69,8 +74,10 @@ class App(tk.Tk):
         s.configure("Accent.TButton",background=TEAL,foreground=BG,font=(FONT,10,"bold"))
         s.map("Accent.TButton",background=[("active","#91efe1"),("disabled",LINE)],
               foreground=[("disabled",MUTED)])
-        s.configure("TCheckbutton",background=PANEL,foreground=TEXT,indicatorbackground=BG)
-        s.map("TCheckbutton",background=[("active",PANEL2)])
+        s.configure("TCheckbutton",background=PANEL,foreground=TEXT)
+        s.map("TCheckbutton",background=[("active",PANEL2)],
+              foreground=[("disabled",MUTED)])
+        self._checkbutton_images=install_checkbutton_style(self,s)
         s.configure("TEntry",fieldbackground=BG,bordercolor=LINE,insertcolor=TEXT,foreground=TEXT,padding=5)
         s.configure("Treeview",background=PANEL,fieldbackground=PANEL,foreground=TEXT,
                     borderwidth=0,rowheight=34,font=(FONT,10))
@@ -95,12 +102,9 @@ class App(tk.Tk):
         self.sidebar.pack_propagate(False)
         brand=self.frame(self.sidebar,bg="#111e2b")
         brand.pack(fill="x",padx=19,pady=(25,26))
-        mark=tk.Canvas(brand,width=43,height=43,bg="#111e2b",highlightthickness=0)
+        self._sidebar_mark=ImageTk.PhotoImage(logo_image(46),master=self)
+        mark=tk.Label(brand,image=self._sidebar_mark,bg="#111e2b",borderwidth=0)
         mark.pack(side="left",padx=(0,8))
-        mark.create_rectangle(1,1,42,42,fill="#1b3943",outline="#2e6266")
-        for x,y in [(10,31),(21,10),(33,31)]:
-            mark.create_oval(x-3,y-3,x+3,y+3,fill=TEAL,outline="")
-        mark.create_line(10,31,21,10,33,31,10,31,fill=TEAL,width=2)
         names=self.frame(brand,bg="#111e2b");names.pack(side="left")
         self.label(names,"MeshHalla",14,TEAL,True,bg="#111e2b").pack(anchor="w")
         self.label(names,"WINDOWS",8,MUTED,True,bg="#111e2b").pack(anchor="w")

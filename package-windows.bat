@@ -11,7 +11,8 @@ if not exist "build\Release\meshhalla_core.dll" (
     exit /b 1
 )
 .venv\Scripts\python.exe -m pip install "pyinstaller>=6,<7" || exit /b 1
-.venv\Scripts\python.exe -m PyInstaller --noconfirm --clean --onedir --windowed --name MeshHalla ^
+.venv\Scripts\python.exe -c "from meshhalla.branding import write_icon; write_icon('build/meshhalla.ico')" || exit /b 1
+.venv\Scripts\python.exe -m PyInstaller --noconfirm --clean --onedir --windowed --name MeshHalla --icon "build\meshhalla.ico" ^
  --add-binary "build\Release\meshhalla_core.dll;." ^
  --add-data "LICENSE;." --add-data "UPSTREAM_NOTICES.md;." --add-data "CREDITS-UPSTREAM.md;." ^
  --collect-submodules bleak --collect-submodules pmtiles ^

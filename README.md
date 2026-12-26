@@ -1,5 +1,5 @@
 # MeshHalla Windows
-**0.1.1-preview — source release, local Windows build required.**
+**0.1.2-preview — source release, local Windows build required.**
 
 A separate desktop companion for MeshCore radios, based on the portable radio engine from
 [MeshHalla Android 0.5.0](https://github.com/polartactical/MeshHalla).
@@ -42,6 +42,9 @@ Optional: `package-windows.bat` attempts an unsigned PyInstaller one-directory b
 Distribute the entire `dist\MeshHalla\` directory, not just its EXE. Test the bundle on a
 clean Windows machine with Bluetooth first. Packaging was not exercised on the contributor host.
 These scripts assume an x64 Visual Studio CMake generator and Python interpreter.
+The Windows sidebar and title-bar icons use the Android MeshHalla MH mesh emblem. Packaging
+generates a multi-resolution Windows .ico from the same mark; selected checkbuttons have a
+high-contrast white tick on a dark background across all pages.
 
 ### Troubleshooting Python environments
 

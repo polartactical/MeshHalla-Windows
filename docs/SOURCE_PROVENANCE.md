@@ -23,3 +23,11 @@
 
 Repository-ready source only. No Android application package, credentials, database, map archive
 or local machine configuration is included.
+
+
+## Shared product branding (0.1.2)
+The desktop MH mesh emblem is rendered from the original Android
+[ic_meshhalla_badge.xml](https://github.com/polartactical/MeshHalla/blob/61a79f69bf8e11553375a80bf760b2c16a658203/app/src/main/res/drawable/ic_meshhalla_badge.xml)
+vector geometry and palette. The local Pillow renderer in `meshhalla/branding.py` creates the
+sidebar mark, window icons and (during optional packaging) a multi-resolution Windows ICO.
+No external image downloads, font glyphs, or prebuilt binary icon assets are needed.
