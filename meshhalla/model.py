@@ -2,6 +2,7 @@
 import math
 from datetime import datetime
 from collections import Counter
+from . import __version__
 
 ROLES = {1: "Node", 2: "Repeater", 3: "Room server", 4: "Sensor"}
 COLORS = {1: "#53d6bd", 2: "#f2b963", 3: "#ad9cf4", 4: "#78a7f9"}
@@ -98,7 +99,7 @@ def safe_diagnostics(s):
     packets = []
     for p in s.get("heardPackets", []):
         packets.append({k:p.get(k) for k in ("receivedAt","receptionSequence","type","flood","rssi","snr")})
-    return {"format":"MeshHalla-Windows-diagnostics", "version":"0.1.0-preview",
+    return {"format":"MeshHalla-Windows-diagnostics", "version":__version__,
             "protocolState": s.get("state"), "firmwareCode":radio.get("firmwareCode"),
             "batteryMv":s.get("batteryMv"), "contactCount":len(s.get("contacts",[])),
             "channelCount":len(s.get("channels",[])), "packetCount":len(packets),

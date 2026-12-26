@@ -1,11 +1,15 @@
-# MeshHalla Windows 0.1.0-preview — owner acceptance
+# MeshHalla Windows 0.1.1-preview — owner acceptance
 
 Use Windows 10/11 x64. Test on a non-critical radio and use the radio's existing permitted configuration.
 Do not change RF settings or use production emergency communications for initial tests.
 
 ## Build and desktop
 
-- [ ] Run setup-windows.bat; verify CMake chooses MSVC x64, both native and Python tests pass.
+- [ ] Run setup-windows.bat on the installed Windows x64 Python (including 3.14); verify a new
+  .venv is created, the preflight succeeds, CMake chooses MSVC x64, and all tests pass.
+- [ ] Rerun setup and confirm the compatible local environment is reused rather than replaced.
+- [ ] Run start-windows.bat. Confirm the preflight prints the actual interpreter and checks Bleak,
+  WinRT, Pillow, PMTiles and native DLL loading before opening the UI.
 - [ ] Start at 100% and 150% display scaling. Verify all six pages at 1330×820 and 960×660.
 - [ ] Run Simulation; check clear simulation marking and no radio connected. Confirm five sample peer contacts;
   located count includes own radio. Inspect repeater/room/node categories, favorite/watch filters, map selection.
@@ -16,7 +20,7 @@ Do not change RF settings or use production emergency communications for initial
 - [ ] Confirm a corrupt/vector pack produces a readable error without losing access to the map.
 - [ ] Close and reopen the UI; verify preferences, but no demo message history.
 
-## Hardware validation (not yet performed)
+## Hardware validation (in progress)
 
 Suggested bench: IS-DGS-XIAO and IS-DGS on compatible MeshCore firmware, with the Android companion
 disconnected. Use the radios' existing authorized, matching frequency and channel configuration.

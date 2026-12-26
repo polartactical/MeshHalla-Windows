@@ -1,6 +1,11 @@
 @echo off
 setlocal
 cd /d "%~dp0"
+if not exist ".venv\Scripts\python.exe" (
+    echo Run setup-windows.bat first.
+    exit /b 1
+)
+.venv\Scripts\python.exe -m meshhalla.preflight || exit /b 1
 if not exist "build\Release\meshhalla_core.dll" (
     echo Run setup-windows.bat first.
     exit /b 1

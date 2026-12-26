@@ -1,5 +1,5 @@
 # MeshHalla Windows
-**0.1.0-preview — source release, local Windows build required.**
+**0.1.1-preview — source release, local Windows build required.**
 
 A separate desktop companion for MeshCore radios, based on the portable radio engine from
 [MeshHalla Android 0.5.0](https://github.com/polartactical/MeshHalla).
@@ -9,24 +9,31 @@ Offline basemaps come from the separately maintained
 ## Quick start (Windows 10/11 x64)
 
 Install:
-- Python 3.12 x64 (include the Python launcher, pip and Tcl/Tk).
+- CPython 3.12–3.14 x64 (include pip and Tcl/Tk; Python on PATH or the optional py launcher).
 - Visual Studio 2022 or compatible Visual Studio Build Tools with **Desktop development with C++**,
   MSVC x64 compiler, and a Windows SDK.
 - CMake 3.22+ on PATH.
 
 Extract the project to a local folder (not inside the Android repository).
-Run `setup-windows.bat` from Command Prompt or double-click it. That creates a private Python
-virtual environment, installs Bleak/Pillow/PMTiles, builds the native DLL, and runs native and Python tests.
-Run `start-windows.bat`. No Android SDK, Java, Gradle or Android Studio is needed.
+Run `setup-windows.bat` from Command Prompt or PowerShell. It first checks and reuses an existing
+compatible `.venv`, or prefers the compatible `python` already on PATH and falls back to the
+`py` launcher (3.14, 3.13, then 3.12). It creates a private Python environment, installs
+Bleak/Pillow/PMTiles, checks their imports (including Windows WinRT), builds the native DLL,
+and runs native and Python tests. It does not install Python or change your global Python installation.
+
+Run `start-windows.bat`. Before launching the GUI, it checks the same environment, imports and
+native DLL. No Android SDK, Java, Gradle or Android Studio is needed.
 
 To build in a terminal instead:
 
 ```bat
-py -3.12 -m venv .venv
+python -m venv .venv
 .venv\Scripts\python.exe -m pip install -r requirements.txt
+.venv\Scripts\python.exe -m meshhalla.preflight --dependencies-only
 cmake -S . -B build -A x64
 cmake --build build --config Release
 ctest --test-dir build -C Release --output-on-failure
+.venv\Scripts\python.exe -m meshhalla.preflight
 .venv\Scripts\python.exe -m unittest discover -s tests -v
 .venv\Scripts\python.exe -m meshhalla.app
 ```
@@ -35,6 +42,24 @@ Optional: `package-windows.bat` attempts an unsigned PyInstaller one-directory b
 Distribute the entire `dist\MeshHalla\` directory, not just its EXE. Test the bundle on a
 clean Windows machine with Bluetooth first. Packaging was not exercised on the contributor host.
 These scripts assume an x64 Visual Studio CMake generator and Python interpreter.
+
+### Troubleshooting Python environments
+
+If Scan BLE reports `No module named 'bleak'`, the interpreter running the GUI does not have
+the necessary dependency. A successful global `pip install` does not install into a different
+virtual environment or repair an existing frozen EXE. Use `setup-windows.bat`, then
+`start-windows.bat`. To inspect the exact local interpreter and verify all imports and the DLL:
+
+```bat
+.venv\Scripts\python.exe -m meshhalla.preflight
+```
+
+If `.venv` is absent, run setup to create it. If it is incomplete, moved or incompatible, close
+MeshHalla, rename that environment and rerun setup. This does not remove the separate local
+message archive or settings. For an already-built DLL and an intentionally global Python installation,
+`python -m pip install -r requirements.txt` followed by `python -m meshhalla.app` uses the same Python
+interpreter; the project-local environment remains recommended. If using an EXE, rebuild the package
+from a healthy environment; installing dependencies after packaging cannot modify that EXE.
 
 ## First run
 
