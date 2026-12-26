@@ -178,7 +178,10 @@ class Worker:
         self._publish()
 
     async def _scan(self):
-        from bleak import BleakScanner
+        try:
+            from bleak import BleakScanner
+        except ImportError as exc:
+            raise RuntimeError("BLE library unavailable. Run setup-windows.bat, then start-windows.bat.") from exc
         self.emit("state","Scanning for Nordic UART / MeshCore radios…")
         found = await self._interruptible(BleakScanner.discover(timeout=8,return_adv=True),12)
         self.candidates = {}
@@ -196,7 +199,10 @@ class Worker:
         self.emit("state",f"Scan complete — {len(rows)} candidates; select your radio")
 
     async def _connect(self,address,pair):
-        from bleak import BleakClient
+        try:
+            from bleak import BleakClient
+        except ImportError as exc:
+            raise RuntimeError("BLE library unavailable. Run setup-windows.bat, then start-windows.bat.") from exc
         dev = self.candidates[address]
         self.generation += 1
         attempt = self.generation
